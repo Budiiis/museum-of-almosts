@@ -1,0 +1,21 @@
+{
+  "name": "museum-of-almosts",
+  "version": "1.0.0",
+  "description": "The Museum of Almosts — a personal AI curator living on a Fly.io Sprite that preserves what you almost did and revives one exhibit each day.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "hackathon",
+    "fly-io",
+    "sprite",
+    "ai-agent",
+    "museum",
+    "zero-dependencies"
+  ],
+  "license": "MIT"
+}

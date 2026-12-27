@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Museum of Almosts — Personal AI Curator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="ambient-vignette" aria-hidden="true"></div>
+
+  <!-- Top Museum Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-sigil" aria-hidden="true">✦</span>
+        <span class="brand-text">The Museum of Almosts</span>
+      </a>
+      <nav class="nav-links" aria-label="Gallery navigation">
+        <a href="#main-gallery" class="nav-link">Main Gallery</a>
+        <a href="#completed-wing" class="nav-link">Completed Wing</a>
+        <button type="button" id="navAddBtn" class="btn btn-ghost btn-sm">+ Add an Almost</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Atrium -->
+    <section class="hero">
+      <div class="hero-spotlight" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <p class="eyebrow">PERSONAL AI CURATOR · LIVE ON A FLY.IO SPRITE</p>
+        <h1 class="hero-title">The Museum of Almosts</h1>
+        <p class="hero-subtitle">
+          A quiet gallery for the unsent letters, abandoned stories, closed tabs, and tender resolutions
+          you nearly finished. Each day, your curator selects one exhibit and revives it into a small,
+          finished version you can hold today.
+        </p>
+
+        <div class="hero-actions">
+          <button type="button" id="reviveTodayBtn" class="btn btn-gold btn-lg">
+            <span class="btn-shine" aria-hidden="true"></span>
+            <span class="btn-icon" aria-hidden="true">✦</span>
+            <span>Revive Today’s Almost</span>
+          </button>
+          <button type="button" id="heroAddBtn" class="btn btn-outline btn-lg">
+            <span>Donate an Almost</span>
+          </button>
+        </div>
+
+        <p id="dailySpotlightWhisper" class="daily-whisper" aria-live="polite"></p>
+
+        <!-- Museum Stats Pedestals -->
+        <section class="stats-bar" aria-label="Museum statistics">
+          <div class="stat-pedestal">
+            <span class="stat-label">Total Exhibits</span>
+            <span id="statTotal" class="stat-value">—</span>
+            <span id="statAlmostNote" class="stat-sub">in the collection</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-pedestal">
+            <span class="stat-label">Revived</span>
+            <span id="statRevived" class="stat-value stat-value-gold">—</span>
+            <span class="stat-sub">moved to Completed Wing</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-pedestal stat-pedestal-rate">
+            <span class="stat-label">Completion Rate</span>
+            <span id="statRate" class="stat-value">—%</span>
+            <div class="rate-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="statRateBar">
+              <div class="rate-fill" id="statRateFill" style="width: 0%"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Main Gallery of Unfinished Exhibits -->
+    <section id="main-gallery" class="gallery-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">WING I · THE ARCHIVE OF ALMOST</p>
+            <h2 class="section-title">Exhibits Awaiting Revival</h2>
+            <p class="section-desc">
+              Every plaque preserves a moment you paused just before the finish line. Select any plaque to inspect its story.
+            </p>
+          </div>
+          <div class="section-actions">
+            <button type="button" id="galleryAddBtn" class="btn btn-ghost">+ Catalog New Almost</button>
+          </div>
+        </div>
+
+        <!-- Category Filter Bar -->
+        <div id="categoryFilters" class="filter-bar" role="tablist" aria-label="Filter exhibits by category"></div>
+
+        <!-- Main Gallery Grid -->
+        <div id="mainGalleryGrid" class="gallery-grid" aria-live="polite"></div>
+
+        <div id="mainGalleryEmpty" class="empty-state hidden">
+          <div class="empty-sigil">✦</div>
+          <h3 class="empty-title">This hall is peacefully empty</h3>
+          <p id="mainGalleryEmptyText" class="empty-desc">
+            Every almost in this collection has been revived. Donate a new unfinished moment to keep the museum alive.
+          </p>
+          <button type="button" id="emptyAddBtn" class="btn btn-outline">+ Donate an Almost</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Completed Wing -->
+    <section id="completed-wing" class="completed-section">
+      <div class="wing-ornament" aria-hidden="true">
+        <span class="wing-line"></span>
+        <span class="wing-emblem">✦</span>
+        <span class="wing-line"></span>
+      </div>
+
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker section-kicker-gold">WING II · THE COMPLETED WING</p>
+            <h2 class="section-title">Small Finished Versions</h2>
+            <p class="section-desc">
+              Once revived by the daily curator, an almost leaves the archive and enters this sunlit wing with its finished artifact ready to use.
+            </p>
+          </div>
+          <div class="box-badge" title="Finished artifacts sync to Box via the Fly.io Sprites connector gateway — API keys never enter the Sprite.">
+            <span class="box-dot" aria-hidden="true"></span>
+            <span>Box Connector Ready · Zero Keys in Sprite</span>
+          </div>
+        </div>
+
+        <div id="completedWingGrid" class="completed-grid" aria-live="polite"></div>
+
+        <div id="completedEmpty" class="empty-state hidden">
+          <div class="empty-sigil">✦</div>
+          <h3 class="empty-title">The Completed Wing awaits its first piece</h3>
+          <p class="empty-desc">Click “Revive Today’s Almost” above to watch the curator finish an exhibit.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-sigil">✦</span>
+        <span>The Museum of Almosts</span>
+      </div>
+      <p class="footer-meta" id="footerRuntime">
+        Zero-dependency Node.js Curator · Persisted to local JSON · Ready for Fly.io Sprite &amp; Box Connector Gateway
+      </p>
+    </div>
+  </footer>
+
+  <!-- Exhibit Detail Plaque Modal -->
+  <div id="detailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-card modal-plaque">
+      <button type="button" class="modal-close" data-close="detailModal" aria-label="Close exhibit plaque">&times;</button>
+      <div class="plaque-header">
+        <div class="plaque-meta-row">
+          <span id="detailCatalog" class="catalog-tag">MOA-001</span>
+          <span id="detailCategory" class="category-pill">Unsent Drafts</span>
+          <span id="detailStatus" class="status-pill">IN THE ARCHIVE</span>
+        </div>
+        <h2 id="detailTitle" class="plaque-title"></h2>
+        <div class="plaque-submeta">
+          <span id="detailDate"></span>
+          <span class="meta-sep">·</span>
+          <span id="detailMedium"></span>
+        </div>
+      </div>
+
+      <div class="plaque-body">
+        <h3 class="plaque-section-label">Curator’s Wall Note</h3>
+        <p id="detailStory" class="plaque-story"></p>
+
+        <!-- Shown when exhibit is revived -->
+        <div id="detailArtifactBox" class="artifact-showcase hidden">
+          <div class="artifact-showcase-head">
+            <span id="detailArtifactType" class="artifact-type-badge"></span>
+            <span id="detailArtifactTime" class="artifact-time"></span>
+          </div>
+          <h3 id="detailArtifactTitle" class="artifact-title"></h3>
+          <div id="detailArtifactContent" class="artifact-content"></div>
+          <p id="detailCuratorNote" class="curator-note"></p>
+          <div class="artifact-footer">
+            <span id="detailBoxPath" class="box-path"></span>
+            <button type="button" id="detailCopyBtn" class="btn btn-ghost btn-sm">Copy Artifact</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="plaque-actions">
+        <button type="button" id="detailReviveBtn" class="btn btn-gold hidden">
+          <span class="btn-icon" aria-hidden="true">✦</span>
+          <span>Revive This Exhibit Now</span>
+        </button>
+        <button type="button" class="btn btn-outline" data-close="detailModal">Close Plaque</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Your Own Almost Modal -->
+  <div id="addModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+    <div class="modal-card modal-form">
+      <button type="button" class="modal-close" data-close="addModal" aria-label="Close submission form">&times;</button>
+      <p class="section-kicker">CURATORIAL ACQUISITIONS DESK</p>
+      <h2 id="addModalTitle" class="plaque-title">Donate an Almost</h2>
+      <p class="modal-lead">
+        Preserve an unsent message, abandoned idea, closed tab, or stalled resolution. Our curator will keep it safe until its day of revival.
+      </p>
+
+      <form id="addExhibitForm" class="museum-form" novalidate>
+        <div class="form-group">
+          <label for="inputTitle">Exhibit Title <span class="req">*</span></label>
+          <input type="text" id="inputTitle" name="title" maxlength="120" required placeholder="e.g. Postcard I Never Mailed from Kyoto" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inputCategory">Gallery Category <span class="req">*</span></label>
+            <select id="inputCategory" name="category" required>
+              <option value="unsent-drafts">Unsent Drafts</option>
+              <option value="abandoned-ideas">Abandoned Ideas</option>
+              <option value="closed-tabs">Closed Tabs</option>
+              <option value="failed-resolutions">Failed Resolutions</option>
+              <option value="unfinished-projects">Unfinished Projects</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="inputDate">Date Almost-Done <span class="req">*</span></label>
+            <input type="date" id="inputDate" name="dateAlmostDone" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="inputMedium">Artifact Medium <span class="opt">(optional)</span></label>
+          <input type="text" id="inputMedium" name="medium" maxlength="90" placeholder="e.g. Notes app draft · 3 unfinished lines" />
+        </div>
+
+        <div class="form-group">
+          <label for="inputStory">Short Emotional Story <span class="req">*</span></label>
+          <textarea id="inputStory" name="story" rows="4" maxlength="600" required placeholder="Why did you pause just before finishing? What did this moment mean to you?"></textarea>
+        </div>
+
+        <p id="formError" class="form-error hidden" role="alert"></p>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" data-close="addModal">Cancel</button>
+          <button type="submit" id="submitExhibitBtn" class="btn btn-gold">
+            <span class="btn-icon" aria-hidden="true">✦</span>
+            <span>Place in the Archive</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Revival Ceremony Theatrical Overlay -->
+  <div id="revivalOverlay" class="ceremony-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ceremonyHeading">
+    <div class="ceremony-stage">
+      <div class="ceremony-beam" aria-hidden="true"></div>
+      <div class="ceremony-motes" id="ceremonyMotes" aria-hidden="true"></div>
+
+      <!-- Phase 1: Animated Ritual -->
+      <div id="ceremonyRitual" class="ceremony-ritual">
+        <div class="ritual-medallion">
+          <div class="ritual-ring ritual-ring-outer"></div>
+          <div class="ritual-ring ritual-ring-inner"></div>
+          <span class="ritual-star">✦</span>
+        </div>
+        <p class="section-kicker section-kicker-gold">DAILY CURATOR REVIVAL</p>
+        <h2 id="ceremonyHeading" class="ceremony-title">Walking the quiet halls…</h2>
+        <p id="ceremonySubtext" class="ceremony-subtext">Listening for the almost that is ready to become real today.</p>
+        <div class="ritual-progress">
+          <div id="ritualProgressFill" class="ritual-progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Phase 2: Unveiled Finished Artifact -->
+      <div id="ceremonyReveal" class="ceremony-reveal hidden">
+        <div class="reveal-wax-seal" aria-hidden="true">
+          <span>✦</span>
+        </div>
+        <p class="section-kicker section-kicker-gold">REVIVED · MOVED TO THE COMPLETED WING</p>
+        <div class="reveal-origin">
+          <span id="revealCatalog" class="catalog-tag"></span>
+          <span id="revealCategory" class="category-pill"></span>
+        </div>
+        <h2 id="revealExhibitTitle" class="reveal-title"></h2>
+
+        <div class="reveal-artifact-frame">
+          <div class="artifact-showcase-head">
+            <span id="revealArtifactType" class="artifact-type-badge"></span>
+            <span id="revealArtifactTime" class="artifact-time"></span>
+          </div>
+          <h3 id="revealArtifactTitle" class="artifact-title"></h3>
+          <div id="revealArtifactContent" class="artifact-content"></div>
+          <p id="revealCuratorNote" class="curator-note"></p>
+          <div class="reveal-box-sync">
+            <span class="box-dot" aria-hidden="true"></span>
+            <span id="revealBoxPath"></span>
+          </div>
+        </div>
+
+        <div class="reveal-actions">
+          <button type="button" id="revealCopyBtn" class="btn btn-outline">Copy Finished Artifact</button>
+          <button type="button" id="revealHangBtn" class="btn btn-gold">
+            <span class="btn-icon" aria-hidden="true">✦</span>
+            <span>Admire in Completed Wing</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
