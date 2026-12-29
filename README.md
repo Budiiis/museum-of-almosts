@@ -45,6 +45,20 @@ Open `http://localhost:8080` in your browser.
 
 ---
 
+## Sprites Connector Wiring (Zero Keys Inside the Sprite)
+
+Live on a Fly.io Sprite: https://museum-of-almosts-carj6.sprites.app
+(mirror on a plain Fly app: https://museum-of-almosts.fly.dev).
+
+[`src/connector.js`](src/connector.js) talks to the Sprites connector
+gateway at `http://sprite.internal/v1/gateway`. `GET /api/connector/status`
+reports which connectors this Sprite may use. When a revival finishes,
+`POST /api/revive` archives the finished artifact through the first
+connected connector — GitHub (opens a `[Completed Wing]` issue in this
+repo) today, Box manifest-ready. The gateway attaches the credential;
+no provider token ever enters the Sprite. Outside a Sprite the archive
+step degrades gracefully to `unavailable-outside-sprite`.
+
 ## Box Connector Plan (Zero Keys Inside the Sprite)
 
 Every revived artifact belongs in durable personal cloud storage so the user can open their finished letters, opening chapters, and 10-minute plans from any device. Rather than injecting Box OAuth tokens or client secrets into the Sprite container, artifacts are routed through the **Fly.io Sprites Connector Gateway**:

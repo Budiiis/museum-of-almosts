@@ -1,0 +1,22 @@
+# fly.toml app configuration file generated for museum-of-almosts on 2026-12-29T19:00:28+07:00
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'museum-of-almosts'
+primary_region = 'sin'
+
+[build]
+[env]
+  PORT = '8080'
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = 'shared-cpu-1x'
+  memory = '256mb'

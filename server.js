@@ -12,6 +12,7 @@ const { URL } = require('url');
 
 const { CATEGORIES } = require('./src/seed');
 const { pickDailyAlmost, reviveExhibit } = require('./src/reviver');
+const { connectorStatus, archiveRevival } = require('./src/connector');
 const {
   readState,
   computeStats,
@@ -166,6 +167,12 @@ async function handleRequest(req, res) {
       return;
     }
 
+    // Sprites connector status (which connectors this Sprite may use)
+    if (method === 'GET' && pathname === '/api/connector/status') {
+      sendJson(res, 200, await connectorStatus());
+      return;
+    }
+
     // Full museum state
     if (method === 'GET' && pathname === '/api/museum') {
       const state = readState();
@@ -255,13 +262,17 @@ async function handleRequest(req, res) {
       const nextState = saveRevivedExhibit(updated);
       const stats = computeStats(nextState.exhibits);
       const nextDailyPick = pickDailyAlmost(nextState.exhibits);
+      // Archive the finished artifact through a Sprites connector when one
+      // is connected (GitHub issue today; credential stays off the Sprite).
+      const connectorArchive = await archiveRevival(updated);
 
       sendJson(res, 200, {
         exhibit: updated,
         stats,
         dailyPickId: nextDailyPick ? nextDailyPick.id : null,
         lastRevivalAt: nextState.lastRevivalAt,
-        boxManifest
+        boxManifest,
+        connectorArchive
       });
       return;
     }
